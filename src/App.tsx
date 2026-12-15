@@ -29,7 +29,16 @@ import { CartItem, Language, MenuCategoryId, MenuExtraOption, MenuItem } from '.
 const CART_STORAGE_KEY = 'paradise_cart_v1';
 const LANG_STORAGE_KEY = 'paradise_lang_v1';
 
-function parseRouteFromPath(pathname: string): AppRoute {
+const APP_BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
+function withBase(path: string): string {
+  return APP_BASE + path;
+}
+
+function parseRouteFromPath(rawPathname: string): AppRoute {
+  let pathname = rawPathname;
+  if (APP_BASE && pathname.startsWith(APP_BASE)) pathname = pathname.slice(APP_BASE.length) || '/';
+  if (pathname.length > 1) pathname = pathname.replace(/\/$/, '');
   if (pathname === '/menu') return '/menu';
   if (pathname === '/order-received') return '/order-received';
   if (pathname === ADMIN_PATH) return '/admin';
@@ -150,7 +159,7 @@ export default function App() {
     (nextRoute: AppRoute, sectionId?: string) => {
       if (nextRoute !== route) {
         try {
-          window.history.pushState({}, '', nextRoute === '/admin' ? ADMIN_PATH : nextRoute);
+          window.history.pushState({}, '', withBase(nextRoute === '/admin' ? ADMIN_PATH : nextRoute));
         } catch {
           // Ignore pushState restrictions
         }
