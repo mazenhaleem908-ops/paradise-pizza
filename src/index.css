@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
+  --font-display: 'Alexandria Variable', 'Readex Pro Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --color-charcoal: #171717;
+    --color-cream: #FFF8EF;
+    --color-red: #C83225;
+    --color-gold: #E9A83B;
+    --color-white: #FFFFFF;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF8EF;
+    color: #171717;
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+.fx-host { position: relative; isolation: isolate; overflow: clip; }
+.fx-ring { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; border: 26px dashed rgb(233 168 59 / 0.22); }
+.fx-ring-1 { width: 260px; height: 260px; top: 8%; left: -110px; }
+.fx-ring-2 { width: 180px; height: 180px; bottom: 10%; right: -70px; border-color: rgb(200 50 37 / 0.16); }
+.fx-line { display: block; position: relative; height: 3px; margin-bottom: -3px; background: linear-gradient(90deg, #C83225, #E9A83B); transform-origin: center; }
+
+.brand-word { font-family: 'Lilita One', var(--font-display); font-size: 1.75rem; line-height: 1; letter-spacing: 0.01em; color: #FFFFFF; }
+@font-face { font-family: 'Lilita One'; src: url('/fonts/lilita-one-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+
+header .brand-word { text-shadow: 0 1px 2px #171717, 0 0 3px #171717; }
+
+/* Home hero: same cream / red / gold as the menu, reaching up behind the header. */
+.hero-brand { margin-top: -68px; border-top: 68px solid transparent; background:
+  radial-gradient(60% 55% at 18% 35%, rgb(233 168 59 / 0.22), transparent 70%) border-box,
+  radial-gradient(45% 45% at 92% 8%, rgb(200 50 37 / 0.09), transparent 70%) border-box,
+  #FFF8EF border-box; }
+
+/* Decorative motion */
+.hero-orbit { position: absolute; border-radius: 9999px; border: 3px dashed rgb(233 168 59 / 0.75); inset: 3%; animation: spin-slow 40s linear infinite; }
+.hero-orbit-2 { inset: 12%; border: 2px dashed rgb(200 50 37 / 0.3); animation-duration: 28s; animation-direction: reverse; }
+.hero-float { animation: float 5s ease-in-out infinite; }
+.hero-accent { display: block; height: 6px; width: 7rem; margin-top: 1rem; border-radius: 9px; background: linear-gradient(90deg, #C83225, #E9A83B, #C83225); background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+.scroll-progress { position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 45; background: linear-gradient(90deg, #C83225, #E9A83B); transform-origin: right; animation: grow linear both; animation-timeline: scroll(); }
+html[dir="ltr"] .scroll-progress { transform-origin: left; }
+.lift { transition: translate 0.3s, box-shadow 0.3s, border-color 0.3s; }
+.lift:hover { translate: 0 -6px; box-shadow: 0 18px 34px -18px rgb(200 50 37 / 0.45); border-color: rgb(233 168 59 / 0.8); }
+.nav-icon svg { transition: scale 0.25s, rotate 0.25s; }
+.nav-icon:hover svg { scale: 1.2; rotate: -8deg; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes float { 50% { translate: 0 -16px; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
+
+@supports not (animation-timeline: scroll()) { .scroll-progress { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-on) :is(.hero-orbit, .hero-float, .hero-accent) { animation: none; }
+}
+
+/* Space for the mobile icon bar */
+@media (max-width: 1023px) { footer { padding-bottom: 5.5rem; } }
